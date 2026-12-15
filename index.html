@@ -224,9 +224,96 @@
     html { scroll-behavior: auto; }
     .btn { transition: none; }
   }
+  /* ===== Animated background (Swiss grid motion, inspired by the "Polar" reference) ===== */
+  #bg-anim {
+    position: fixed; inset: 0; width: 100%; height: 100%;
+    z-index: -1; pointer-events: none; display: block;
+  }
+
+  /* ===== Episode carousel ===== */
+  .episodes .section-head { justify-content: center; text-align: center; position: relative; }
+  .episodes .section-head .count { position: absolute; right: 0; bottom: .4rem; }
+  .carousel { position: relative; margin-top: .5rem; }
+  .carousel[hidden] { display: none; }
+  .carousel .list {
+    display: flex; gap: clamp(1rem, 3vw, 2.5rem);
+    overflow-x: auto; overflow-y: hidden;
+    scroll-snap-type: x mandatory; scroll-behavior: smooth;
+    border-top: 0; padding: .5rem 0 1.25rem;
+    scrollbar-width: none; -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+  }
+  .carousel .list::-webkit-scrollbar { display: none; }
+  .carousel .episode {
+    flex: 0 0 min(720px, 82%);
+    scroll-snap-align: center; scroll-snap-stop: always;
+    display: flex; flex-direction: column; align-items: stretch; text-align: center;
+    background: rgba(236, 236, 236, .9);
+    border: 1px solid var(--hair);
+    padding: clamp(1.5rem, 3.5vw, 2.75rem) clamp(1.25rem, 4vw, 3rem);
+    gap: 0;
+    transition: opacity .4s ease;
+  }
+  .carousel .episode::before { display: none; }
+  .carousel .episode > * { grid-column: auto; }
+  .carousel .episode:not(.is-active) { opacity: .7; }
+  .carousel .episode .meta { justify-content: center; }
+  .carousel .episode h3 { max-width: 26ch; margin-left: auto; margin-right: auto; }
+  .carousel .desc { max-width: 56ch; margin-left: auto; margin-right: auto; }
+  .carousel .desc.is-clamped {
+    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden;
+  }
+  .more-btn {
+    background: none; border: 0; padding: 0; margin: -.6rem 0 1.1rem;
+    font: inherit; font-size: .85rem; color: var(--ink); cursor: pointer;
+    text-decoration: underline; text-underline-offset: 3px;
+  }
+  .carousel audio { width: 100%; max-width: 520px; margin: auto auto 0; align-self: center; }
+  .carousel .more-btn { align-self: center; }
+
+  .carousel-controls {
+    display: flex; align-items: center; justify-content: center; gap: 1.25rem;
+    margin-top: .75rem;
+  }
+  .carousel-controls[hidden] { display: none; }
+  .car-btn {
+    width: 44px; height: 44px; display: inline-grid; place-items: center;
+    background: transparent; border: 1px solid var(--ink); color: var(--ink);
+    font: inherit; font-size: 1.1rem; cursor: pointer; border-radius: 0; padding: 0;
+    transition: background-color .15s ease, color .15s ease;
+  }
+  .car-btn:hover { background: var(--ink); color: #fff; }
+  .car-counter {
+    font-size: .9rem; font-variant-numeric: tabular-nums; min-width: 5.5ch; text-align: center; letter-spacing: .04em;
+  }
+  .car-dots { display: flex; gap: .45rem; align-items: center; }
+  .car-dot {
+    width: 22px; height: 22px; padding: 0; border: 0; background: transparent; cursor: pointer;
+    display: grid; place-items: center;
+  }
+  .car-dot::before { content: ""; width: 7px; height: 7px; background: rgba(17,17,17,.3); display: block; }
+  .car-dot[aria-current="true"]::before { background: var(--ink); }
+
+  .listen-line {
+    text-align: center; margin: clamp(1.75rem, 4vw, 2.75rem) 0 0;
+    font-size: clamp(1.15rem, 2.4vw, 1.6rem); font-weight: 500; letter-spacing: -.02em; color: var(--ink);
+  }
+  .listen-line a { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+  .listen-line a:hover { text-decoration-thickness: 2px; }
+
+  @media (max-width: 700px) {
+    .carousel .episode { flex-basis: 86%; }
+    .episodes .section-head .count { position: static; width: 100%; }
+    .car-dots { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .carousel .list { scroll-behavior: auto; }
+    .carousel .episode { transition: none; }
+  }
 </style>
 </head>
 <body>
+<canvas id="bg-anim" aria-hidden="true"></canvas>
 <a class="skip" href="#episodes">Aller aux épisodes</a>
 
 <div class="topbar"><div class="wrap topbar-inner"><div class="tb-l"><span>Une date, une histoire</span><span>Podcast de Maxime</span></div><div class="tb-c"><span>Histoire de France</span></div><div class="tb-r"><span>Chaque matin</span><span>3 minutes</span></div></div></div>
@@ -270,7 +357,16 @@
       <p class="count" id="count"></p>
     </div>
     <p class="status" id="status" role="status" aria-live="polite">Chargement des épisodes…</p>
-    <ol class="list" id="list"></ol>
+    <div class="carousel" id="carousel" role="region" aria-roledescription="carrousel" aria-label="Épisodes du podcast" hidden>
+      <ol class="list" id="list" tabindex="0" aria-live="off"></ol>
+      <div class="carousel-controls" id="carousel-controls" hidden>
+        <button type="button" class="car-btn" id="car-prev" aria-label="Épisode précédent">←</button>
+        <span class="car-counter" id="car-counter" aria-live="polite"></span>
+        <button type="button" class="car-btn" id="car-next" aria-label="Épisode suivant">→</button>
+        <div class="car-dots" id="car-dots" aria-hidden="true"></div>
+      </div>
+    </div>
+    <p class="listen-line" id="listen-line">Écouter sur <a href="https://podcasts.apple.com/us/podcast/une-date-une-histoire/id6847329020" target="_blank" rel="noopener">Apple Podcasts</a> ou <a href="https://open.spotify.com/show/2MsNW5RCwNiwFBqfQ5Ypf5" target="_blank" rel="noopener">Spotify</a></p>
   </div>
 </main>
 
@@ -542,7 +638,333 @@
     status.textContent = "";
     status.hidden = true;
     document.getElementById("count").textContent = items.length + (items.length > 1 ? " épisodes" : " épisode");
+    initCarousel();
   }
+
+
+  /* ===================== Carrousel des épisodes ===================== */
+  function pad2(n) { return (n < 10 ? "0" : "") + n; }
+
+  function initCarousel() {
+    var carousel = document.getElementById("carousel");
+    var track = document.getElementById("list");
+    var controls = document.getElementById("carousel-controls");
+    var prevBtn = document.getElementById("car-prev");
+    var nextBtn = document.getElementById("car-next");
+    var counter = document.getElementById("car-counter");
+    var dotsBox = document.getElementById("car-dots");
+    var slides = Array.prototype.slice.call(track.querySelectorAll(".episode"));
+    var n = slides.length;
+    if (!n) return;
+
+    var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var current = 0;
+    var DELAY = 6000;
+    var timer = null;
+    var hovering = false, focused = false, touching = false, audioPlaying = false;
+    var touchTimer = null;
+
+    carousel.hidden = false;
+
+    // Side padding so the first and last cards can be centred
+    function setPadding() {
+      // percentage flex-basis resolves against the content box, which shrinks with the padding,
+      // so set the card width in pixels from the carousel width instead
+      var cw = carousel.clientWidth;
+      var w = Math.round(window.innerWidth < 700 ? cw * 0.86 : Math.min(720, cw * 0.6));
+      slides.forEach(function (sl) { sl.style.flexBasis = w + "px"; });
+      var pad = Math.max(0, (track.clientWidth - w) / 2);
+      track.style.paddingLeft = pad + "px";
+      track.style.paddingRight = pad + "px";
+    }
+
+    function targetLeft(i) {
+      var sl = slides[i];
+      return sl.offsetLeft - (track.clientWidth - sl.offsetWidth) / 2;
+    }
+
+    function goTo(i, smooth) {
+      i = ((i % n) + n) % n;
+      var left = targetLeft(i);
+      if (smooth === undefined) smooth = !reduceMotion;
+      if (track.scrollTo) track.scrollTo({ left: left, behavior: smooth ? "smooth" : "auto" });
+      else track.scrollLeft = left;
+      setCurrent(i);
+    }
+
+    function nearest() {
+      var c = track.scrollLeft + track.clientWidth / 2;
+      var best = 0, bestD = Infinity;
+      slides.forEach(function (sl, i) {
+        var d = Math.abs(sl.offsetLeft + sl.offsetWidth / 2 - c);
+        if (d < bestD) { bestD = d; best = i; }
+      });
+      return best;
+    }
+
+    var dots = [];
+    function setCurrent(i) {
+      current = i;
+      slides.forEach(function (sl, k) {
+        sl.classList.toggle("is-active", k === i);
+        sl.setAttribute("aria-hidden", k === i ? "false" : "true");
+        // keep off-screen controls out of the tab order
+        Array.prototype.forEach.call(sl.querySelectorAll("audio, button, a"), function (el) {
+          if (k === i) el.removeAttribute("tabindex"); else el.setAttribute("tabindex", "-1");
+        });
+      });
+      counter.textContent = pad2(i + 1) + " / " + pad2(n);
+      dots.forEach(function (d, k) { d.setAttribute("aria-current", k === i ? "true" : "false"); });
+    }
+
+    // "Lire plus" for long descriptions
+    slides.forEach(function (sl, i) {
+      sl.setAttribute("role", "group");
+      sl.setAttribute("aria-roledescription", "épisode");
+      var desc = sl.querySelector(".desc");
+      if (!desc) return;
+      desc.classList.add("is-clamped");
+      if (desc.scrollHeight > desc.clientHeight + 2) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "more-btn";
+        b.textContent = "Lire plus";
+        b.setAttribute("aria-expanded", "false");
+        b.addEventListener("click", function () {
+          var clamped = desc.classList.toggle("is-clamped");
+          b.textContent = clamped ? "Lire plus" : "Réduire";
+          b.setAttribute("aria-expanded", clamped ? "false" : "true");
+        });
+        desc.insertAdjacentElement("afterend", b);
+      } else {
+        desc.classList.remove("is-clamped");
+      }
+    });
+
+    if (n > 1) {
+      controls.hidden = false;
+      slides.forEach(function (sl, i) {
+        var d = document.createElement("button");
+        d.type = "button";
+        d.className = "car-dot";
+        d.tabIndex = -1;
+        d.addEventListener("click", function () { goTo(i); restart(); });
+        dotsBox.appendChild(d);
+        dots.push(d);
+      });
+    }
+
+    function canAuto() {
+      return n > 1 && !reduceMotion && !hovering && !focused && !touching && !audioPlaying && !document.hidden;
+    }
+    function stop() { if (timer) { clearTimeout(timer); timer = null; } }
+    function schedule() {
+      stop();
+      if (!canAuto()) return;
+      timer = setTimeout(function () { goTo(current + 1); schedule(); }, DELAY);
+    }
+    function restart() { schedule(); }
+
+    prevBtn.addEventListener("click", function () { goTo(current - 1); restart(); });
+    nextBtn.addEventListener("click", function () { goTo(current + 1); restart(); });
+
+    track.addEventListener("keydown", function (e) {
+      if (e.target !== track) return;
+      if (e.key === "ArrowRight") { e.preventDefault(); goTo(current + 1); restart(); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); goTo(current - 1); restart(); }
+    });
+
+    carousel.addEventListener("mouseenter", function () { hovering = true; stop(); });
+    carousel.addEventListener("mouseleave", function () { hovering = false; schedule(); });
+    carousel.addEventListener("focusin", function () { focused = true; stop(); });
+    carousel.addEventListener("focusout", function (e) {
+      if (!carousel.contains(e.relatedTarget)) { focused = false; schedule(); }
+    });
+    function touchStart() { touching = true; stop(); if (touchTimer) clearTimeout(touchTimer); }
+    function touchEnd() {
+      if (touchTimer) clearTimeout(touchTimer);
+      touchTimer = setTimeout(function () { touching = false; schedule(); }, 2500);
+    }
+    track.addEventListener("touchstart", touchStart, { passive: true });
+    track.addEventListener("touchend", touchEnd, { passive: true });
+    track.addEventListener("touchcancel", touchEnd, { passive: true });
+    track.addEventListener("pointerdown", function (e) { if (e.pointerType !== "mouse") touchStart(); });
+
+    // Update current slide after manual scroll / swipe
+    var scrollT = null;
+    track.addEventListener("scroll", function () {
+      if (scrollT) clearTimeout(scrollT);
+      scrollT = setTimeout(function () {
+        var i = nearest();
+        if (i !== current) setCurrent(i);
+      }, 120);
+    }, { passive: true });
+
+    // Pause auto-scroll while an episode is playing
+    function refreshAudio() {
+      audioPlaying = Array.prototype.some.call(track.querySelectorAll("audio"), function (a) { return !a.paused && !a.ended; });
+      schedule();
+    }
+    ["play", "playing", "pause", "ended"].forEach(function (ev) {
+      track.addEventListener(ev, refreshAudio, true);
+    });
+
+    document.addEventListener("visibilitychange", schedule);
+    window.addEventListener("resize", function () {
+      setPadding();
+      goTo(current, false);
+    });
+
+    setPadding();
+    goTo(0, false);
+    schedule();
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(function () {
+        // clamp measurement after fonts load
+        slides.forEach(function (sl) {
+          var desc = sl.querySelector(".desc");
+          if (desc && !sl.querySelector(".more-btn")) {
+            desc.classList.add("is-clamped");
+            if (desc.scrollHeight > desc.clientHeight + 2) {
+              var b = document.createElement("button");
+              b.type = "button"; b.className = "more-btn"; b.textContent = "Lire plus";
+              b.setAttribute("aria-expanded", "false");
+              b.addEventListener("click", function () {
+                var clamped = desc.classList.toggle("is-clamped");
+                b.textContent = clamped ? "Lire plus" : "Réduire";
+                b.setAttribute("aria-expanded", clamped ? "false" : "true");
+              });
+              desc.insertAdjacentElement("afterend", b);
+            } else desc.classList.remove("is-clamped");
+          }
+        });
+        setPadding(); goTo(current, false);
+      });
+    }
+  }
+
+  /* ===================== Fond animé ===================== */
+  (function background() {
+    var canvas = document.getElementById("bg-anim");
+    if (!canvas || !canvas.getContext) return;
+    var ctx = canvas.getContext("2d");
+    var mq = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+    var W = 0, H = 0, dpr = 1;
+    var raf = null, start = null;
+
+    var BG = "#e3e3e3";
+    var SHADES = ["#dcdcdc", "#d6d6d6", "#cfcfcf", "#c6c6c6"];
+    var WORDS = ["1789", "1515", "1944", "Histoire", "France", "1840", "1962", "Une date"];
+
+    function resize() {
+      dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      W = window.innerWidth; H = window.innerHeight;
+      canvas.width = Math.round(W * dpr);
+      canvas.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function ease(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+
+    // step: which "scene" of the loop; prog: 0..1 progress of the transition into it
+    function draw(time) {
+      var mobile = W < 700;
+      var cols = mobile ? 4 : 8;
+      var colW = W / cols;
+      ctx.fillStyle = BG;
+      ctx.fillRect(0, 0, W, H);
+
+      // vertical grid columns with slowly shifting grey tones
+      for (var c = 0; c < cols; c++) {
+        var phase = time * 0.00012 + c * 0.37;
+        var v = (Math.sin(phase * Math.PI * 2) + 1) / 2;
+        var shade = v < 0.5 ? SHADES[0] : SHADES[1];
+        if (v > 0.82) shade = SHADES[2];
+        ctx.fillStyle = shade;
+        ctx.globalAlpha = 0.55;
+        ctx.fillRect(c * colW, 0, colW, H);
+        ctx.globalAlpha = 1;
+      }
+
+      // thin vertical grid lines
+      ctx.strokeStyle = "rgba(17,17,17,0.10)";
+      ctx.lineWidth = 1;
+      for (var g = 1; g < cols; g++) {
+        var x = Math.round(g * colW) + 0.5;
+        ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
+      }
+      // horizontal rules
+      ctx.strokeStyle = "rgba(17,17,17,0.08)";
+      [0.12, 0.88].forEach(function (f) {
+        var y = Math.round(H * f) + 0.5;
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+      });
+
+      // sliding grey panels (like the reference's blocks moving across the grid)
+      var cycle = 14000;
+      var t = (time % cycle) / cycle; // 0..1
+      var slide = ease(t);
+      var panelW = colW * (mobile ? 1.5 : 2);
+      var px = -panelW + slide * (W + panelW * 2);
+      ctx.fillStyle = "rgba(190,190,190,0.45)";
+      ctx.fillRect(px, H * 0.12, panelW, H * 0.76);
+
+      var t2 = ((time + cycle * 0.5) % cycle) / cycle;
+      var px2 = W + panelW - ease(t2) * (W + panelW * 2);
+      ctx.fillStyle = "rgba(17,17,17,0.045)";
+      ctx.fillRect(px2, 0, panelW * 0.5, H);
+
+      // giant ghost typography drifting slowly (years / words from the podcast)
+      var fontSize = Math.round(Math.min(W, H) * (mobile ? 0.34 : 0.30));
+      ctx.font = "500 " + fontSize + "px Inter, Helvetica Neue, Arial, sans-serif";
+      ctx.textBaseline = "middle";
+      var wordCycle = 9000;
+      for (var k = 0; k < 2; k++) {
+        var tt = time + k * wordCycle * 0.5;
+        var idx = Math.floor(tt / wordCycle) % WORDS.length;
+        var p = (tt % wordCycle) / wordCycle;
+        var word = WORDS[(idx + k * 3) % WORDS.length];
+        var tw = ctx.measureText(word).width;
+        var dir = k === 0 ? 1 : -1;
+        var wx = dir === 1 ? -tw + p * (W + tw * 2) : W + tw - p * (W + tw * 2);
+        var wy = k === 0 ? H * 0.30 : H * 0.72;
+        var fade = Math.sin(Math.PI * p); // fade in/out at edges of its travel
+        ctx.fillStyle = "rgba(17,17,17," + (0.065 * fade).toFixed(3) + ")";
+        ctx.fillText(word, wx - tw / 2 + (dir === 1 ? 0 : 0), wy);
+      }
+
+      // small registration cross drifting along the lower rule
+      var cx = ((time * 0.03) % (W + 40)) - 20;
+      var cy = Math.round(H * 0.88) + 0.5;
+      ctx.strokeStyle = "rgba(17,17,17,0.35)";
+      ctx.beginPath(); ctx.moveTo(cx - 7, cy); ctx.lineTo(cx + 7, cy); ctx.moveTo(cx, cy - 7); ctx.lineTo(cx, cy + 7); ctx.stroke();
+    }
+
+    function frame(ts) {
+      if (start === null) start = ts;
+      draw(ts - start);
+      raf = requestAnimationFrame(frame);
+    }
+    function startAnim() {
+      if (raf) cancelAnimationFrame(raf);
+      raf = null;
+      if (mq && mq.matches) { draw(3500); return; } // static fallback
+      start = null;
+      raf = requestAnimationFrame(frame);
+    }
+
+    resize();
+    startAnim();
+    window.addEventListener("resize", function () { resize(); if (mq && mq.matches) draw(3500); });
+    if (mq) {
+      if (mq.addEventListener) mq.addEventListener("change", startAnim);
+      else if (mq.addListener) mq.addListener(startAnim);
+    }
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) { if (raf) cancelAnimationFrame(raf); raf = null; }
+      else startAnim();
+    });
+  })();
 
   loadFeed()
     .then(function (res) {
