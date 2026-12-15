@@ -6,7 +6,7 @@
 <title>Une date, une histoire — L'histoire de France chaque matin en 3 minutes</title>
 <meta name="description" content="Une date, une histoire : chaque matin, en 3 minutes, l'événement du jour dans l'histoire de France, raconté avec émotion et suspense par Maxime. Un podcast à écouter sur Spotify, Apple Podcasts ou directement sur ce site.">
 <meta name="author" content="Maxime">
-<meta name="theme-color" content="#e3e3e3">
+<meta name="theme-color" content="#4a63d8">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:title" content="Une date, une histoire">
@@ -310,6 +310,126 @@
     .carousel .list { scroll-behavior: auto; }
     .carousel .episode { transition: none; }
   }
+  /* ===== Colourful fluid-gradient theme (frosted glass) ===== */
+  :root {
+    --ink: #ffffff;
+    --ink-2: rgba(255, 255, 255, .9);
+    --muted: rgba(255, 255, 255, .82);
+    --line: rgba(255, 255, 255, .45);
+    --hair: rgba(255, 255, 255, .28);
+    --glass: rgba(18, 14, 48, .46);
+    --glass-strong: rgba(18, 14, 48, .58);
+    --glass-border: rgba(255, 255, 255, .32);
+  }
+  html { background: #4a63d8; }
+  /* fallback gradient lives on <html>; body's own background would paint over the fixed canvas (z-index -1) */
+  html { background: linear-gradient(160deg, #89bef1 0%, #4074ed 32%, #ee8d55 60%, #e775e7 80%, #7c40eb 100%); }
+  body { background: transparent; color: #fff; }
+  a { color: #fff; }
+  :focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+  .skip { background: #fff; color: #14103a; }
+  #bg-anim { z-index: -1; }
+
+  .glass, .topbar-inner, .carousel .episode, .error, .car-btn {
+    background: var(--glass);
+    -webkit-backdrop-filter: blur(18px) saturate(1.25);
+    backdrop-filter: blur(18px) saturate(1.25);
+    border: 1px solid var(--glass-border);
+  }
+
+  /* top bar as a frosted strip */
+  .topbar { padding-top: clamp(.75rem, 2vw, 1.25rem); }
+  .topbar .wrap { padding-inline: var(--pad); }
+  .topbar-inner {
+    color: #fff; border: 1px solid var(--glass-border); border-radius: 14px;
+    padding: .8rem 1.1rem;
+  }
+
+  .hero-grid { border-bottom-color: var(--line); }
+  .eyebrow, h1, h2, .count { color: #fff; }
+  h1, h2 { text-shadow: 0 2px 24px rgba(20, 10, 60, .28); }
+  .subtitle { color: rgba(255, 255, 255, .86); text-shadow: 0 1px 14px rgba(20, 10, 60, .25); }
+  .concept { color: rgba(255, 255, 255, .94); text-shadow: 0 1px 10px rgba(20, 10, 60, .3); }
+  .concept em { color: #fff; }
+  .hero-media { }
+  @media (min-width: 1200px) {
+    .hero-media { border-left-color: var(--hair); }
+    .hero-media::before, .hero-media::after { background: #fff; }
+  }
+  @media (max-width: 1199px) { .hero-media { border-top-color: var(--hair); } }
+  .cover { border-radius: 14px; box-shadow: 0 20px 50px rgba(20, 10, 60, .35); }
+  .cover-fallback { border-radius: 14px; }
+
+  /* buttons: white solid + glass */
+  .btn { border-radius: 10px; }
+  .btn-spotify { background: #fff; color: #14103a; border-color: #fff; }
+  .btn-spotify:hover { background: #f1edff; border-color: #f1edff; }
+  .btn-apple, .btn-rss {
+    background: rgba(255, 255, 255, .16); color: #fff; border-color: rgba(255, 255, 255, .7);
+    -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  }
+  .btn-apple:hover, .btn-rss:hover { background: rgba(255, 255, 255, .3); border-color: #fff; color: #fff; }
+
+  .status { color: rgba(255, 255, 255, .9); }
+  .error { color: #fff; border-left: 3px solid #fff; border-radius: 0 12px 12px 0; }
+  .error a { color: #fff; }
+
+  .carousel .episode {
+    background: var(--glass-strong);
+    border: 1px solid var(--glass-border);
+    border-radius: 18px;
+    color: #fff;
+    box-shadow: 0 18px 50px rgba(20, 10, 60, .25);
+  }
+  .carousel .episode:not(.is-active) { opacity: .72; }
+  .date, .episode h3 { color: #fff; }
+  .duration { color: rgba(255, 255, 255, .8); }
+  .desc { color: rgba(255, 255, 255, .92); }
+  .latest { background: #fff; color: #14103a; border-radius: 4px; }
+  .more-btn { color: #fff; }
+  audio { color-scheme: light; border-radius: 20px; }
+
+  .car-btn { color: #fff; border: 1px solid rgba(255, 255, 255, .75); border-radius: 10px; }
+  .car-btn:hover { background: #fff; color: #14103a; }
+  .car-counter { color: #fff; }
+  .car-dot::before { background: rgba(255, 255, 255, .45); }
+  .car-dot[aria-current="true"]::before { background: #fff; }
+
+  .listen-line, .listen-line a { color: #fff; text-shadow: 0 1px 12px rgba(20, 10, 60, .35); }
+
+  footer { border-top-color: var(--line); color: #fff; }
+  footer .credit { color: rgba(255, 255, 255, .9); }
+  footer .by { color: #fff; }
+  footer p { text-shadow: 0 1px 10px rgba(20, 10, 60, .3); }
+  /* readability panels on the colourful background */
+  .hero-text, footer .wrap, .listen-line {
+    background: rgba(18, 14, 48, .42);
+    -webkit-backdrop-filter: blur(18px) saturate(1.2);
+    backdrop-filter: blur(18px) saturate(1.2);
+    border: 1px solid rgba(255, 255, 255, .22);
+    border-radius: 18px;
+  }
+  .hero-text { padding: clamp(1.25rem, 3vw, 2.25rem) clamp(1.25rem, 3vw, 2.5rem); margin: clamp(1.25rem, 3vw, 2.5rem) 0; }
+  @media (min-width: 1200px) { .hero-text { margin-right: clamp(1.5rem, 3vw, 3rem); } }
+  .listen-line {
+    display: table; margin-left: auto; margin-right: auto;
+    padding: .7rem 1.4rem; text-shadow: none;
+  }
+  footer { border-top: 0; padding-top: .5rem; }
+  footer .wrap {
+    padding: .9rem 1.25rem; margin-bottom: 0;
+    width: calc(100% - 2 * var(--pad));
+  }
+  footer p { text-shadow: none; }
+
+  .car-counter {
+    background: rgba(18, 14, 48, .5);
+    -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, .28); border-radius: 999px;
+    padding: .25rem .7rem; text-shadow: none;
+  }
+  .episodes .section-head h2, .episodes .section-head .count { text-shadow: 0 2px 18px rgba(20, 10, 60, .45), 0 1px 3px rgba(20, 10, 60, .35); }
+
 </style>
 </head>
 <body>
@@ -321,7 +441,7 @@
 <header class="hero">
   <div class="wrap">
   <div class="hero-grid">
-    <div>
+    <div class="hero-text">
       <p class="eyebrow">Podcast · Histoire de France</p>
       <h1>Une date, une histoire</h1>
       <p class="subtitle">L'histoire de France chaque matin en 3 minutes</p>
@@ -846,124 +966,211 @@
   /* ===================== Fond animé ===================== */
   (function background() {
     var canvas = document.getElementById("bg-anim");
-    if (!canvas || !canvas.getContext) return;
-    var ctx = canvas.getContext("2d");
+    if (!canvas) return;
     var mq = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
-    var W = 0, H = 0, dpr = 1;
-    var raf = null, start = null;
+    var reduced = !!(mq && mq.matches);
+    window.__bgMode = "none";
 
-    var BG = "#e3e3e3";
-    var SHADES = ["#dcdcdc", "#d6d6d6", "#cfcfcf", "#c6c6c6"];
-    var WORDS = ["1789", "1515", "1944", "Histoire", "France", "1840", "1962", "Une date"];
+    /* ---------- WebGL fluid mesh gradient ---------- */
+    var VERT = "attribute vec2 a; void main(){ gl_Position = vec4(a, 0.0, 1.0); }";
+    var FRAG = [
+      "#ifdef GL_FRAGMENT_PRECISION_HIGH",
+      "precision highp float;",
+      "#else",
+      "precision mediump float;",
+      "#endif",
+      "uniform vec2 u_res;",
+      "uniform float u_time;",
+      "float hash(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }",
+      "float noise(vec2 p){",
+      "  vec2 i = floor(p), f = fract(p);",
+      "  vec2 u = f * f * (3.0 - 2.0 * f);",
+      "  return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), u.x), mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), u.x), u.y);",
+      "}",
+      "float fbm(vec2 p){",
+      "  float v = 0.0, a = 0.5;",
+      "  for (int i = 0; i < 4; i++) { v += a * noise(p); p = p * 2.03 + vec2(1.7, 9.2); a *= 0.5; }",
+      "  return v;",
+      "}",
+      "vec3 palette(float t){",
+      "  vec3 sky    = vec3(0.604, 0.773, 0.957);",
+      "  vec3 blue   = vec3(0.227, 0.420, 0.925);",
+      "  vec3 lav    = vec3(0.745, 0.700, 0.955);",
+      "  vec3 orange = vec3(0.945, 0.470, 0.275);",
+      "  vec3 peach  = vec3(0.965, 0.690, 0.470);",
+      "  vec3 pink   = vec3(0.925, 0.420, 0.880);",
+      "  vec3 violet = vec3(0.475, 0.235, 0.915);",
+      "  vec3 c = sky;",
+      "  c = mix(c, blue,   smoothstep(0.05, 0.17, t));",
+      "  c = mix(c, blue,   1.0 - smoothstep(0.30, 0.40, t));",
+      "  c = mix(c, lav,    smoothstep(0.33, 0.43, t));",
+      "  c = mix(c, orange, smoothstep(0.43, 0.53, t));",
+      "  c = mix(c, peach,  smoothstep(0.55, 0.64, t) * (1.0 - smoothstep(0.66, 0.74, t)));",
+      "  c = mix(c, pink,   smoothstep(0.68, 0.77, t));",
+      "  c = mix(c, violet, smoothstep(0.82, 0.93, t));",
+      "  return c;",
+      "}",
+      "void main(){",
+      "  vec2 uv = gl_FragCoord.xy / u_res;",
+      "  float aspect = u_res.x / u_res.y;",
+      "  vec2 p = vec2(uv.x * aspect, uv.y);",
+      "  float t = u_time * 0.16;",
+      // domain warping: flowing waves
+      "  vec2 q = vec2(fbm(p * 1.3 + vec2(t * 0.9, -t * 0.6)), fbm(p * 1.3 + vec2(5.2 - t * 0.5, 1.3 + t * 0.8)));",
+      "  vec2 r = vec2(fbm(p * 1.6 + 2.4 * q + vec2(1.7, 9.2) + t * 0.7), fbm(p * 1.6 + 2.4 * q + vec2(8.3, 2.8) - t * 0.6));",
+      // diagonal wavy bands from top (sky/blue) to bottom (violet)
+      "  float band = (1.0 - uv.y) * 0.78 + uv.x * 0.22;",
+      "  band += (r.x - 0.5) * 0.95 + (r.y - 0.5) * 0.40;",
+      "  band += 0.09 * sin(uv.x * 4.5 + t * 2.2 + r.y * 5.0) + 0.04 * sin(uv.x * 9.0 - t * 1.7);",
+      "  band = clamp(band, 0.0, 1.0);",
+      "  vec3 col = palette(band);",
+      // soft light bloom
+      "  col += 0.05 * (q.x - 0.5);",
+      // fine film grain
+      "  float g = hash(gl_FragCoord.xy + fract(u_time * 0.37) * 311.7) - 0.5;",
+      "  col += g * 0.075;",
+      "  gl_FragColor = vec4(clamp(col, 0.0, 1.0), 1.0);",
+      "}"
+    ].join("\n");
 
-    function resize() {
-      dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-      W = window.innerWidth; H = window.innerHeight;
-      canvas.width = Math.round(W * dpr);
-      canvas.height = Math.round(H * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    function initGL() {
+      var opts = { alpha: false, antialias: false, depth: false, stencil: false, powerPreference: "low-power", preserveDrawingBuffer: false };
+      var gl = null;
+      try { gl = canvas.getContext("webgl", opts) || canvas.getContext("experimental-webgl", opts); } catch (e) { gl = null; }
+      if (!gl) return null;
+      function compile(type, src) {
+        var s = gl.createShader(type);
+        gl.shaderSource(s, src); gl.compileShader(s);
+        if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) return null;
+        return s;
+      }
+      var vs = compile(gl.VERTEX_SHADER, VERT), fs = compile(gl.FRAGMENT_SHADER, FRAG);
+      if (!vs || !fs) return null;
+      var prog = gl.createProgram();
+      gl.attachShader(prog, vs); gl.attachShader(prog, fs); gl.linkProgram(prog);
+      if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return null;
+      gl.useProgram(prog);
+      var buf = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+      var loc = gl.getAttribLocation(prog, "a");
+      gl.enableVertexAttribArray(loc);
+      gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+      var uRes = gl.getUniformLocation(prog, "u_res"), uTime = gl.getUniformLocation(prog, "u_time");
+      return {
+        resize: function () {
+          // render at reduced resolution and upscale (smooth gradients hide it)
+          var scale = Math.min(window.devicePixelRatio || 1, 1.5) * (window.innerWidth < 700 ? 0.5 : 0.6);
+          var w = Math.max(2, Math.round(window.innerWidth * scale));
+          var h = Math.max(2, Math.round(window.innerHeight * scale));
+          if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+          gl.viewport(0, 0, w, h);
+          gl.uniform2f(uRes, w, h);
+        },
+        draw: function (t) { gl.uniform1f(uTime, t); gl.drawArrays(gl.TRIANGLES, 0, 3); },
+        lost: function () { return gl.isContextLost(); }
+      };
     }
 
-    function ease(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
-
-    // step: which "scene" of the loop; prog: 0..1 progress of the transition into it
-    function draw(time) {
-      var mobile = W < 700;
-      var cols = mobile ? 4 : 8;
-      var colW = W / cols;
-      ctx.fillStyle = BG;
-      ctx.fillRect(0, 0, W, H);
-
-      // vertical grid columns with slowly shifting grey tones
-      for (var c = 0; c < cols; c++) {
-        var phase = time * 0.00012 + c * 0.37;
-        var v = (Math.sin(phase * Math.PI * 2) + 1) / 2;
-        var shade = v < 0.5 ? SHADES[0] : SHADES[1];
-        if (v > 0.82) shade = SHADES[2];
-        ctx.fillStyle = shade;
-        ctx.globalAlpha = 0.55;
-        ctx.fillRect(c * colW, 0, colW, H);
-        ctx.globalAlpha = 1;
+    /* ---------- 2D canvas fallback ---------- */
+    function init2D() {
+      var ctx = null;
+      try { ctx = canvas.getContext("2d"); } catch (e) { ctx = null; }
+      if (!ctx) return null;
+      var W = 0, H = 0;
+      var blobs = [
+        { c: "137,190,241", x: 0.25, y: 0.08, r: 0.75, sx: 0.11, sy: 0.07, p: 0.0 },
+        { c: "64,116,237",  x: 0.60, y: 0.30, r: 0.70, sx: 0.09, sy: 0.10, p: 1.3 },
+        { c: "207,163,245", x: 0.92, y: 0.10, r: 0.50, sx: 0.08, sy: 0.06, p: 2.1 },
+        { c: "238,141,85",  x: 0.25, y: 0.58, r: 0.70, sx: 0.10, sy: 0.08, p: 3.0 },
+        { c: "241,178,124", x: 0.70, y: 0.68, r: 0.60, sx: 0.07, sy: 0.09, p: 4.2 },
+        { c: "231,117,231", x: 0.55, y: 0.82, r: 0.55, sx: 0.09, sy: 0.07, p: 5.1 },
+        { c: "124,64,235",  x: 0.15, y: 0.95, r: 0.70, sx: 0.08, sy: 0.06, p: 0.7 },
+        { c: "157,186,243", x: 0.85, y: 0.92, r: 0.50, sx: 0.06, sy: 0.08, p: 2.6 }
+      ];
+      var grain = document.createElement("canvas");
+      grain.width = grain.height = 128;
+      var gctx = grain.getContext("2d");
+      var img = gctx.createImageData(128, 128);
+      for (var i = 0; i < img.data.length; i += 4) {
+        var v = Math.random() * 255;
+        img.data[i] = img.data[i + 1] = img.data[i + 2] = v; img.data[i + 3] = 22;
       }
-
-      // thin vertical grid lines
-      ctx.strokeStyle = "rgba(17,17,17,0.10)";
-      ctx.lineWidth = 1;
-      for (var g = 1; g < cols; g++) {
-        var x = Math.round(g * colW) + 0.5;
-        ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
-      }
-      // horizontal rules
-      ctx.strokeStyle = "rgba(17,17,17,0.08)";
-      [0.12, 0.88].forEach(function (f) {
-        var y = Math.round(H * f) + 0.5;
-        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
-      });
-
-      // sliding grey panels (like the reference's blocks moving across the grid)
-      var cycle = 14000;
-      var t = (time % cycle) / cycle; // 0..1
-      var slide = ease(t);
-      var panelW = colW * (mobile ? 1.5 : 2);
-      var px = -panelW + slide * (W + panelW * 2);
-      ctx.fillStyle = "rgba(190,190,190,0.45)";
-      ctx.fillRect(px, H * 0.12, panelW, H * 0.76);
-
-      var t2 = ((time + cycle * 0.5) % cycle) / cycle;
-      var px2 = W + panelW - ease(t2) * (W + panelW * 2);
-      ctx.fillStyle = "rgba(17,17,17,0.045)";
-      ctx.fillRect(px2, 0, panelW * 0.5, H);
-
-      // giant ghost typography drifting slowly (years / words from the podcast)
-      var fontSize = Math.round(Math.min(W, H) * (mobile ? 0.34 : 0.30));
-      ctx.font = "500 " + fontSize + "px Inter, Helvetica Neue, Arial, sans-serif";
-      ctx.textBaseline = "middle";
-      var wordCycle = 9000;
-      for (var k = 0; k < 2; k++) {
-        var tt = time + k * wordCycle * 0.5;
-        var idx = Math.floor(tt / wordCycle) % WORDS.length;
-        var p = (tt % wordCycle) / wordCycle;
-        var word = WORDS[(idx + k * 3) % WORDS.length];
-        var tw = ctx.measureText(word).width;
-        var dir = k === 0 ? 1 : -1;
-        var wx = dir === 1 ? -tw + p * (W + tw * 2) : W + tw - p * (W + tw * 2);
-        var wy = k === 0 ? H * 0.30 : H * 0.72;
-        var fade = Math.sin(Math.PI * p); // fade in/out at edges of its travel
-        ctx.fillStyle = "rgba(17,17,17," + (0.065 * fade).toFixed(3) + ")";
-        ctx.fillText(word, wx - tw / 2 + (dir === 1 ? 0 : 0), wy);
-      }
-
-      // small registration cross drifting along the lower rule
-      var cx = ((time * 0.03) % (W + 40)) - 20;
-      var cy = Math.round(H * 0.88) + 0.5;
-      ctx.strokeStyle = "rgba(17,17,17,0.35)";
-      ctx.beginPath(); ctx.moveTo(cx - 7, cy); ctx.lineTo(cx + 7, cy); ctx.moveTo(cx, cy - 7); ctx.lineTo(cx, cy + 7); ctx.stroke();
+      gctx.putImageData(img, 0, 0);
+      return {
+        resize: function () {
+          var scale = 0.5;
+          W = Math.max(2, Math.round(window.innerWidth * scale));
+          H = Math.max(2, Math.round(window.innerHeight * scale));
+          canvas.width = W; canvas.height = H;
+        },
+        draw: function (t) {
+          ctx.globalCompositeOperation = "source-over";
+          ctx.fillStyle = "#6f8ff0";
+          ctx.fillRect(0, 0, W, H);
+          var m = Math.max(W, H);
+          blobs.forEach(function (b) {
+            var x = (b.x + 0.10 * Math.sin(t * b.sx * 2.0 + b.p)) * W;
+            var y = (b.y + 0.08 * Math.cos(t * b.sy * 2.0 + b.p * 1.7)) * H;
+            var r = b.r * m * 0.7;
+            var g = ctx.createRadialGradient(x, y, 0, x, y, r);
+            g.addColorStop(0, "rgba(" + b.c + ",0.95)");
+            g.addColorStop(1, "rgba(" + b.c + ",0)");
+            ctx.fillStyle = g;
+            ctx.fillRect(0, 0, W, H);
+          });
+          var pat = ctx.createPattern(grain, "repeat");
+          ctx.save();
+          ctx.translate(-Math.random() * 64, -Math.random() * 64);
+          ctx.fillStyle = pat;
+          ctx.fillRect(0, 0, W + 64, H + 64);
+          ctx.restore();
+        },
+        lost: function () { return false; }
+      };
     }
 
+    var renderer = initGL();
+    if (renderer) window.__bgMode = "webgl";
+    else {
+      // a canvas that tried WebGL cannot switch to 2D: use a fresh canvas
+      var fresh = canvas.cloneNode(false);
+      canvas.parentNode.replaceChild(fresh, canvas);
+      canvas = fresh;
+      renderer = init2D();
+      if (renderer) window.__bgMode = "2d";
+    }
+    if (!renderer) return;
+
+    var raf = null, t0 = null, last = 0, elapsed = 0;
+    var FRAME_MS = 1000 / 60; // cap at ~40 fps: slow motion, lighter on battery
     function frame(ts) {
-      if (start === null) start = ts;
-      draw(ts - start);
       raf = requestAnimationFrame(frame);
+      if (t0 === null) t0 = ts;
+      if (ts - last < FRAME_MS) return;
+      last = ts;
+      renderer.draw((ts - t0) / 1000 + 12.0);
     }
     function startAnim() {
-      if (raf) cancelAnimationFrame(raf);
-      raf = null;
-      if (mq && mq.matches) { draw(3500); return; } // static fallback
-      start = null;
+      if (raf) { cancelAnimationFrame(raf); raf = null; }
+      if (reduced) { renderer.draw(12.0); return; }
+      t0 = null; last = 0;
       raf = requestAnimationFrame(frame);
     }
-
-    resize();
+    renderer.resize();
     startAnim();
-    window.addEventListener("resize", function () { resize(); if (mq && mq.matches) draw(3500); });
+    window.addEventListener("resize", function () { renderer.resize(); if (reduced) renderer.draw(12.0); });
     if (mq) {
-      if (mq.addEventListener) mq.addEventListener("change", startAnim);
-      else if (mq.addListener) mq.addListener(startAnim);
+      var onChange = function () { reduced = mq.matches; startAnim(); };
+      if (mq.addEventListener) mq.addEventListener("change", onChange);
+      else if (mq.addListener) mq.addListener(onChange);
     }
     document.addEventListener("visibilitychange", function () {
       if (document.hidden) { if (raf) cancelAnimationFrame(raf); raf = null; }
       else startAnim();
     });
+    canvas.addEventListener("webglcontextlost", function (e) { e.preventDefault(); if (raf) cancelAnimationFrame(raf); raf = null; });
+    canvas.addEventListener("webglcontextrestored", function () { renderer = initGL() || renderer; renderer.resize(); startAnim(); });
   })();
 
   loadFeed()
