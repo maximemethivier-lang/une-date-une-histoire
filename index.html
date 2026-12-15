@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Une date, une histoire — L'histoire de France chaque matin en 3 minutes</title>
+<meta name="description" content="Une date, une histoire : chaque matin, en 3 minutes, l'événement du jour dans l'histoire de France, raconté avec émotion et suspense par Maxime. Un podcast à écouter sur Spotify, Apple Podcasts ou directement sur ce site.">
+<meta name="author" content="Maxime">
+<meta name="theme-color" content="#0b1226">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Une date, une histoire">
+<meta property="og:description" content="L'histoire de France chaque matin en 3 minutes. Un roi jugé, un naufrage, une invention, un destin qui bascule.">
+<meta property="og:site_name" content="Une date, une histoire">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Une date, une histoire">
+<meta name="twitter:description" content="L'histoire de France chaque matin en 3 minutes.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%230b1226'/%3E%3Crect x='4' y='4' width='56' height='56' rx='7' fill='none' stroke='%23c9a24d' stroke-width='2'/%3E%3Cpath d='M32 12 L50 32 L32 52 L14 32 Z' fill='%23b3122a'/%3E%3Cpath d='M32 20 V44 M22 32 H42' stroke='%23f4efe6' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://d3t3ozftmdmh3i.cloudfront.net">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0b1226;
+    --bg-2: #101a36;
+    --card: #121c3a;
+    --line: rgba(201, 162, 77, .28);
+    --gold: #c9a24d;
+    --gold-light: #e2c47a;
+    --red: #c41230;
+    --red-bright: #e3223f;
+    --text: #f4efe6;
+    --muted: #c9c3b6;
+    --serif-title: "Playfair Display", "Cormorant Garamond", Georgia, "Times New Roman", serif;
+    --serif-body: "Source Serif 4", Georgia, "Times New Roman", serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background:
+      radial-gradient(ellipse 90% 50% at 50% -10%, rgba(196, 18, 48, .14), transparent 70%),
+      var(--bg);
+    color: var(--text);
+    font-family: var(--serif-body);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--gold-light); }
+  :focus-visible { outline: 2px solid var(--gold-light); outline-offset: 3px; border-radius: 3px; }
+  .skip {
+    position: absolute; left: -9999px; top: 0; background: var(--gold); color: var(--bg);
+    padding: .5rem 1rem; z-index: 10;
+  }
+  .skip:focus { left: .5rem; top: .5rem; }
+  .wrap { width: min(1080px, 100% - 2.5rem); margin-inline: auto; }
+
+  /* Hero */
+  .hero { padding: clamp(2.5rem, 7vw, 5.5rem) 0 clamp(2rem, 5vw, 3.5rem); border-bottom: 1px solid var(--line); }
+  .hero-grid {
+    display: grid; grid-template-columns: 1fr; gap: 2.25rem; align-items: center;
+  }
+  .eyebrow {
+    margin: 0 0 1rem; color: var(--gold); font-size: .8rem; letter-spacing: .22em;
+    text-transform: uppercase; font-family: var(--serif-body);
+  }
+  .eyebrow::before {
+    content: ""; display: inline-block; width: 2.2rem; height: 2px; background: var(--red-bright);
+    vertical-align: middle; margin-right: .75rem;
+  }
+  h1 {
+    font-family: var(--serif-title); font-weight: 700; line-height: 1.05;
+    font-size: clamp(2.6rem, 7vw, 4.6rem); margin: 0 0 1rem; letter-spacing: -.01em;
+  }
+  .subtitle {
+    font-family: var(--serif-title); font-style: italic; font-weight: 500;
+    font-size: clamp(1.25rem, 2.6vw, 1.7rem); color: var(--gold-light); margin: 0 0 1.4rem;
+  }
+  .concept { margin: 0 0 2rem; max-width: 38rem; color: var(--text); font-size: 1.1rem; }
+  .concept em { color: var(--muted); }
+
+  .buttons { display: flex; flex-wrap: wrap; gap: .8rem; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: .55rem;
+    padding: .85rem 1.35rem; border-radius: 4px; text-decoration: none;
+    font-family: var(--serif-body); font-weight: 600; font-size: 1rem; letter-spacing: .01em;
+    border: 1px solid transparent; transition: transform .15s ease, background-color .15s ease, border-color .15s ease;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn svg { width: 1.2em; height: 1.2em; flex: none; }
+  .btn-spotify { background: var(--red); color: #fff; border-color: var(--red); }
+  .btn-spotify:hover { background: var(--red-bright); border-color: var(--red-bright); }
+  .btn-apple { background: var(--gold); color: #14110a; border-color: var(--gold); }
+  .btn-apple:hover { background: var(--gold-light); border-color: var(--gold-light); }
+  .btn-rss { background: transparent; color: var(--text); border-color: rgba(244, 239, 230, .45); }
+  .btn-rss:hover { border-color: var(--gold-light); color: var(--gold-light); }
+
+  .cover-frame { position: relative; justify-self: center; width: min(100%, 360px); }
+  .cover-frame::before {
+    content: ""; position: absolute; inset: 14px -14px -14px 14px; border: 1px solid var(--gold);
+    border-radius: 6px; z-index: 0;
+  }
+  .cover {
+    position: relative; z-index: 1; display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover;
+    border-radius: 6px; background: var(--bg-2); box-shadow: 0 24px 60px rgba(0, 0, 0, .5);
+  }
+  .cover-fallback {
+    position: relative; z-index: 1; width: 100%; aspect-ratio: 1 / 1; border-radius: 6px;
+    display: grid; place-items: center; text-align: center; padding: 2rem;
+    background: linear-gradient(160deg, #16224a, #0b1226); border: 1px solid var(--line);
+    font-family: var(--serif-title); font-size: 2rem; line-height: 1.15; color: var(--gold-light);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, .5);
+  }
+  .cover-fallback span { display: block; width: 3rem; height: 2px; background: var(--red-bright); margin: 1rem auto 0; }
+
+  /* Episodes */
+  .episodes { padding: clamp(2.5rem, 6vw, 4rem) 0; }
+  .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.75rem; }
+  h2 { font-family: var(--serif-title); font-weight: 700; font-size: clamp(1.8rem, 4vw, 2.5rem); margin: 0; }
+  .count { color: var(--muted); font-style: italic; margin: 0; }
+  .status { color: var(--muted); font-style: italic; padding: 1rem 0; }
+  .error {
+    border-left: 3px solid var(--red-bright); background: var(--card); padding: 1.25rem 1.5rem; border-radius: 0 4px 4px 0;
+  }
+  .error p { margin: 0 0 .5rem; }
+  .error p:last-child { margin: 0; }
+
+  .list { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.25rem; }
+  .episode {
+    background: var(--card); border: 1px solid rgba(201, 162, 77, .16); border-left: 3px solid var(--gold);
+    border-radius: 0 6px 6px 0; padding: clamp(1.2rem, 3vw, 1.8rem) clamp(1.2rem, 3.5vw, 2rem);
+  }
+  .episode:first-child { border-left-color: var(--red-bright); }
+  .meta { display: flex; flex-wrap: wrap; gap: .4rem 1rem; align-items: baseline; margin: 0 0 .5rem; font-size: .95rem; }
+  .date { color: var(--gold-light); display: inline-block; letter-spacing: .06em; font-weight: 600; }
+  .date::first-letter { text-transform: uppercase; }
+  .latest {
+    background: var(--red); color: #fff; font-size: .72rem; letter-spacing: .14em; text-transform: uppercase;
+    padding: .15rem .55rem; border-radius: 2px; font-weight: 600;
+  }
+  .duration { color: var(--muted); }
+  .episode h3 {
+    font-family: var(--serif-title); font-weight: 600; font-size: clamp(1.3rem, 2.8vw, 1.7rem);
+    line-height: 1.25; margin: 0 0 .75rem;
+  }
+  .desc { color: #e6e0d4; margin: 0 0 1.1rem; }
+  .desc p { margin: 0 0 .7rem; }
+  .desc p:last-child { margin: 0; }
+  .desc a { text-underline-offset: 2px; }
+  audio { display: block; width: 100%; height: 42px; color-scheme: dark; }
+
+  /* Footer */
+  footer { border-top: 1px solid var(--line); padding: 2rem 0 2.5rem; color: var(--muted); font-size: .95rem; }
+  footer p { margin: 0 0 .4rem; }
+  footer .credit { font-style: italic; }
+  footer .by { color: var(--gold); }
+
+  @media (min-width: 820px) {
+    .hero-grid { grid-template-columns: 1.35fr .85fr; gap: 4rem; }
+  }
+  @media (max-width: 520px) {
+    .wrap { width: calc(100% - 2rem); }
+    .buttons { flex-direction: column; align-items: stretch; }
+    .btn { width: 100%; }
+    .cover-frame { width: min(78%, 300px); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .btn { transition: none; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#episodes">Aller aux épisodes</a>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">Podcast · Histoire de France</p>
+      <h1>Une date, une histoire</h1>
+      <p class="subtitle">L'histoire de France chaque matin en 3 minutes</p>
+      <p class="concept">Chaque matin, en 3 minutes, l'événement du jour dans l'histoire de France, raconté avec émotion et suspense. <em>Un roi jugé, un naufrage, une invention, un destin qui bascule.</em></p>
+      <nav class="buttons" aria-label="Écouter le podcast">
+        <a class="btn btn-spotify" href="https://open.spotify.com/show/2MsNW5RCwNiwFBqfQ5Ypf5" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm4.6 14.4a.62.62 0 0 1-.86.2c-2.35-1.43-5.3-1.76-8.78-.96a.62.62 0 1 1-.28-1.22c3.8-.87 7.07-.5 9.7 1.11.3.18.39.57.22.87Zm1.23-2.73a.78.78 0 0 1-1.07.26c-2.69-1.65-6.79-2.13-9.97-1.17a.78.78 0 1 1-.45-1.49c3.63-1.1 8.15-.57 11.24 1.33.37.22.48.7.25 1.07Zm.1-2.84C14.7 8.86 9.37 8.68 6.3 9.61a.94.94 0 1 1-.54-1.8c3.53-1.07 9.4-.86 13.11 1.34a.94.94 0 0 1-.96 1.61Z"/></svg>
+          Écouter sur Spotify
+        </a>
+        <a class="btn btn-apple" href="https://podcasts.apple.com/us/podcast/une-date-une-histoire/id6847329020" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="10" r="3.2"/><path d="M7.6 17.2a6.5 6.5 0 1 1 8.8 0"/><path d="M9.3 15.3a3.8 3.8 0 1 1 5.4 0"/><path d="M10.6 17.5 10 21h4l-.6-3.5"/></svg>
+          Écouter sur Apple Podcasts
+        </a>
+        <a class="btn btn-rss" href="https://anchor.fm/s/11b63533c/podcast/rss" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><circle cx="6" cy="18" r="2.2"/><path d="M4 10.5v3a6.5 6.5 0 0 1 6.5 6.5h3A9.5 9.5 0 0 0 4 10.5Z"/><path d="M4 4v3c7.18 0 13 5.82 13 13h3C20 11.16 12.84 4 4 4Z"/></svg>
+          Flux RSS
+        </a>
+      </nav>
+    </div>
+    <figure class="cover-frame" id="cover-frame" style="margin:0">
+      <div class="cover-fallback" id="cover-fallback" aria-hidden="true">Une date,<br>une histoire<span></span></div>
+    </figure>
+  </div>
+</header>
+
+<main id="episodes" class="episodes">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Les épisodes</h2>
+      <p class="count" id="count"></p>
+    </div>
+    <p class="status" id="status" role="status" aria-live="polite">Chargement des épisodes…</p>
+    <ol class="list" id="list"></ol>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="credit">Musique : Clair de lune de Claude Debussy, piano Laurens Goedhart, licence Creative Commons.</p>
+    <p class="by">Une date, une histoire — un podcast de Maxime</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  var FEED = "https://anchor.fm/s/11b63533c/podcast/rss";
+  var SPOTIFY = "https://open.spotify.com/show/2MsNW5RCwNiwFBqfQ5Ypf5";
+  var APPLE = "https://podcasts.apple.com/us/podcast/une-date-une-histoire/id6847329020";
+
+  // Direct first (anchor.fm sends Access-Control-Allow-Origin: *), then public CORS proxies.
+  var SOURCES = [
+    { name: "direct", url: function (u) { return u; } },
+    { name: "allorigins", url: function (u) { return "https://api.allorigins.win/get?url=" + encodeURIComponent(u); }, json: true },
+    { name: "allorigins-raw", url: function (u) { return "https://api.allorigins.win/raw?url=" + encodeURIComponent(u); } },
+    { name: "corsproxy", url: function (u) { return "https://corsproxy.io/?url=" + encodeURIComponent(u); } },
+    { name: "codetabs", url: function (u) { return "https://api.codetabs.com/v1/proxy?quest=" + encodeURIComponent(u); } }
+  ];
+  var TIMEOUT = 10000;
+
+  var ITUNES_NS = "http://www.itunes.com/dtds/podcast-1.0.dtd";
+
+  function fetchWithTimeout(url, ms) {
+    var ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, ms);
+    return fetch(url, { signal: ctrl ? ctrl.signal : undefined, cache: "no-cache" })
+      .then(function (res) {
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return res.text();
+      })
+      .finally(function () { clearTimeout(timer); });
+  }
+
+  function parseFeed(text) {
+    var doc = new DOMParser().parseFromString(text, "application/xml");
+    if (doc.querySelector("parsererror") || !doc.querySelector("channel")) return null;
+    return doc;
+  }
+
+  function loadFeed() {
+    var i = 0;
+    function next() {
+      if (i >= SOURCES.length) return Promise.reject(new Error("Toutes les sources ont échoué"));
+      var src = SOURCES[i++];
+      return fetchWithTimeout(src.url(FEED), TIMEOUT)
+        .then(function (text) {
+          if (src.json) {
+            // allorigins /get wraps the feed: { contents: "data:...;base64,..." } or plain text
+            var c = (JSON.parse(text).contents) || "";
+            var m = /^data:[^,]*;base64,([\s\S]*)$/.exec(c);
+            if (m) {
+              var bin = atob(m[1]);
+              var bytes = new Uint8Array(bin.length);
+              for (var k = 0; k < bin.length; k++) bytes[k] = bin.charCodeAt(k);
+              text = new TextDecoder("utf-8").decode(bytes);
+            } else {
+              text = c;
+            }
+          }
+          var doc = parseFeed(text);
+          if (!doc) throw new Error("Flux invalide");
+          return { doc: doc, source: src.name };
+        })
+        .catch(function () { return next(); });
+    }
+    return next();
+  }
+
+  function childText(el, tag) {
+    if (!el) return "";
+    for (var c = el.firstElementChild; c; c = c.nextElementSibling) {
+      if (c.tagName === tag) return (c.textContent || "").trim();
+    }
+    return "";
+  }
+
+  function itunesEl(el, local) {
+    var list = el.getElementsByTagNameNS(ITUNES_NS, local);
+    return list.length ? list[0] : null;
+  }
+
+  // Safe rendering of the HTML description: allow a few formatting tags, drop everything else.
+  var ALLOWED = { P: 1, BR: 1, EM: 1, I: 1, STRONG: 1, B: 1, UL: 1, OL: 1, LI: 1, A: 1, BLOCKQUOTE: 1 };
+  var DROP = { SCRIPT: 1, STYLE: 1, IFRAME: 1, OBJECT: 1, EMBED: 1, NOSCRIPT: 1, TEMPLATE: 1, SVG: 1, MATH: 1, FORM: 1, INPUT: 1, BUTTON: 1, LINK: 1, META: 1 };
+
+  function cleanNode(src, dest) {
+    Array.prototype.forEach.call(src.childNodes, function (node) {
+      if (node.nodeType === 3) { dest.appendChild(document.createTextNode(node.nodeValue)); return; }
+      if (node.nodeType !== 1) return;
+      var tag = node.tagName.toUpperCase();
+      if (DROP[tag]) return;
+      if (!ALLOWED[tag]) { cleanNode(node, dest); return; }
+      var el = document.createElement(tag.toLowerCase());
+      if (tag === "A") {
+        var href = (node.getAttribute("href") || "").trim();
+        if (/^https?:\/\//i.test(href)) {
+          el.setAttribute("href", href);
+          el.setAttribute("target", "_blank");
+          el.setAttribute("rel", "noopener noreferrer");
+        }
+      }
+      cleanNode(node, el);
+      dest.appendChild(el);
+    });
+  }
+
+  function renderDescription(html, container) {
+    var parsed = new DOMParser().parseFromString("<!DOCTYPE html><body>" + (html || ""), "text/html");
+    cleanNode(parsed.body, container);
+    // Remove empty paragraphs (e.g. <p><br></p>)
+    Array.prototype.slice.call(container.querySelectorAll("p")).forEach(function (p) {
+      if (!p.textContent.trim() && !p.querySelector("img")) p.remove();
+    });
+    // Remove trailing "Musique : Clair de lune…" credit paragraphs (already in the footer)
+    Array.prototype.slice.call(container.querySelectorAll("p")).forEach(function (p) {
+      if (/^\s*Musique\s*:/i.test(p.textContent)) { p.remove(); return; }
+      Array.prototype.slice.call(p.childNodes).reverse().some(function (n) {
+        if (n.nodeType !== 3) return true;
+        var m = n.nodeValue.search(/\s*Musique\s*:[^]*$/i);
+        if (m >= 0) { n.nodeValue = n.nodeValue.slice(0, m); return true; }
+        return !!n.nodeValue.trim();
+      });
+      if (!p.textContent.trim()) p.remove();
+    });
+    Array.prototype.slice.call(container.childNodes).forEach(function (n) {
+      if (n.nodeType === 3 && /^\s*Musique\s*:/i.test(n.nodeValue)) n.remove();
+    });
+  }
+
+  function formatDate(str) {
+    var d = new Date(str);
+    if (isNaN(d.getTime())) return "";
+    return d.toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+  }
+
+  function formatDuration(s) {
+    if (!s) return "";
+    var parts = s.split(":").map(Number);
+    if (parts.some(isNaN)) return s;
+    var sec = parts.reduce(function (acc, n) { return acc * 60 + n; }, 0);
+    var m = Math.floor(sec / 60), r = sec % 60;
+    return m + " min" + (r ? " " + (r < 10 ? "0" : "") + r : "");
+  }
+
+  function setCover(url) {
+    if (!url || !/^https?:\/\//i.test(url)) return;
+    var img = new Image();
+    img.onload = function () {
+      img.className = "cover";
+      img.alt = "Pochette du podcast Une date, une histoire";
+      img.decoding = "async";
+      var fb = document.getElementById("cover-fallback");
+      if (fb) fb.replaceWith(img);
+      var og = document.querySelector('meta[property="og:image"]');
+      if (!og) { og = document.createElement("meta"); og.setAttribute("property", "og:image"); document.head.appendChild(og); }
+      og.setAttribute("content", url);
+    };
+    img.src = url;
+  }
+
+  function showError() {
+    var status = document.getElementById("status");
+    status.className = "error";
+    status.removeAttribute("role");
+    status.textContent = "";
+    var p1 = document.createElement("p");
+    p1.textContent = "Impossible de charger la liste des épisodes pour le moment. Vous pouvez écouter le podcast directement sur vos plateformes :";
+    var p2 = document.createElement("p");
+    [[SPOTIFY, "Spotify"], [APPLE, "Apple Podcasts"], [FEED, "Flux RSS"]].forEach(function (pair, idx) {
+      if (idx) p2.appendChild(document.createTextNode(" · "));
+      var a = document.createElement("a");
+      a.href = pair[0]; a.target = "_blank"; a.rel = "noopener"; a.textContent = pair[1];
+      p2.appendChild(a);
+    });
+    status.appendChild(p1); status.appendChild(p2);
+  }
+
+  function renderEpisodes(doc) {
+    var channel = doc.querySelector("channel");
+    var coverEl = itunesEl(channel, "image");
+    var cover = coverEl ? coverEl.getAttribute("href") : "";
+    if (!cover) {
+      var imgEl = null;
+      for (var c = channel.firstElementChild; c; c = c.nextElementSibling) if (c.tagName === "image") { imgEl = c; break; }
+      cover = childText(imgEl, "url");
+    }
+    setCover(cover);
+
+    var items = Array.prototype.slice.call(doc.querySelectorAll("channel > item"));
+    items.sort(function (a, b) {
+      return (new Date(childText(b, "pubDate")).getTime() || 0) - (new Date(childText(a, "pubDate")).getTime() || 0);
+    });
+
+    var list = document.getElementById("list");
+    var status = document.getElementById("status");
+    list.textContent = "";
+
+    if (!items.length) {
+      status.textContent = "Aucun épisode publié pour le moment. Revenez bientôt !";
+      return;
+    }
+
+    items.forEach(function (item, idx) {
+      var li = document.createElement("li");
+      li.className = "episode";
+
+      var meta = document.createElement("p");
+      meta.className = "meta";
+      var pub = childText(item, "pubDate");
+      var dateStr = formatDate(pub);
+      if (dateStr) {
+        var t = document.createElement("time");
+        t.className = "date";
+        var d = new Date(pub);
+        if (!isNaN(d.getTime())) t.dateTime = d.toISOString();
+        t.textContent = dateStr;
+        meta.appendChild(t);
+      }
+      if (idx === 0) {
+        var latest = document.createElement("span");
+        latest.className = "latest";
+        latest.textContent = "Dernier épisode";
+        meta.appendChild(latest);
+      }
+      var durEl = itunesEl(item, "duration");
+      var dur = formatDuration(durEl ? durEl.textContent.trim() : "");
+      if (dur) {
+        var ds = document.createElement("span");
+        ds.className = "duration";
+        ds.textContent = dur;
+        meta.appendChild(ds);
+      }
+      li.appendChild(meta);
+
+      var h3 = document.createElement("h3");
+      h3.textContent = childText(item, "title") || "Épisode sans titre";
+      li.appendChild(h3);
+
+      var desc = document.createElement("div");
+      desc.className = "desc";
+      var raw = childText(item, "description");
+      if (!raw) { var s = itunesEl(item, "summary"); raw = s ? s.textContent : ""; }
+      renderDescription(raw, desc);
+      li.appendChild(desc);
+
+      var enc = null;
+      for (var e = item.firstElementChild; e; e = e.nextElementSibling) if (e.tagName === "enclosure") { enc = e; break; }
+      var audioUrl = enc ? (enc.getAttribute("url") || "") : "";
+      if (/^https?:\/\//i.test(audioUrl)) {
+        var audio = document.createElement("audio");
+        audio.controls = true;
+        audio.preload = "none";
+        audio.src = audioUrl;
+        audio.setAttribute("aria-label", "Écouter : " + h3.textContent);
+        li.appendChild(audio);
+      }
+
+      list.appendChild(li);
+    });
+
+    status.textContent = "";
+    status.hidden = true;
+    document.getElementById("count").textContent = items.length + (items.length > 1 ? " épisodes" : " épisode");
+  }
+
+  loadFeed()
+    .then(function (res) {
+      window.__feedSource = res.source;
+      renderEpisodes(res.doc);
+    })
+    .catch(showError);
+})();
+</script>
+</body>
+</html>
